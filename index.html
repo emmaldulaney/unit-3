@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!-- saved from url=(0079)file:///Users/emmadulaney/Downloads/unit_3_targeted_practice_common_misses.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 3 — Targeted Practice (Common Misses)</title>
+  <style>
+    /* Clean, readable theme with light/dark support */
+    :root{
+      --bg:#f8fafc; --text:#0f172a; --muted:#475569; --card:#ffffff; --border:#e2e8f0;
+      --accent:#2563eb; --accent-contrast:#ffffff; --danger:#dc2626; --ok:#16a34a; --codebg:#0b1220; --codetext:#e5edf6;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#0b1220; --text:#e5edf6; --muted:#94a3b8; --card:#0f172a; --border:#1f2937; --accent:#60a5fa; --accent-contrast:#0b1220; --danger:#fb7185; --ok:#34d399; --codebg:#0b1220; --codetext:#e5edf6; }
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    header{padding:28px 20px;text-align:center;border-bottom:1px solid var(--border)}
+    h1{margin:0 0 6px;font-size:clamp(22px,4vw,34px);letter-spacing:.2px}
+    h2{margin:18px 0 8px;font-size:20px}
+    p{margin:8px 0;color:var(--muted)}
+    .container{max-width:1200px;margin:0 auto;padding:20px}
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.06);padding:18px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+    select,button{background:var(--card);color:var(--text);border:1px solid var(--border);padding:10px 12px;border-radius:10px;outline:none}
+    button{cursor:pointer;transition:.18s transform,.18s box-shadow}
+    button:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.08)}
+    .accent{background:var(--accent);color:var(--accent-contrast);border-color:var(--accent)}
+    .muted{background:var(--card)}
+    .code,.problem{white-space:pre-wrap;border:1px solid var(--border);border-radius:12px;padding:14px;min-height:120px}
+    .problem{background:var(--card);color:var(--text)}
+    .code{background:var(--codebg);color:var(--codetext);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;tab-size:2}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--border);color:var(--muted);font-size:12px}
+    .small{font-size:13px;color:var(--muted)}
+    .status{margin-top:8px;font-size:13px}
+    .status.ok{color:var(--ok)}
+    .status.fail{color:var(--danger)}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Unit 3 — Targeted Practice (Common Misses)</h1>
+    <p class="small">Focus practice based on class feedback: <span class="pill">posterior denominators</span>, <span class="pill">complete tables</span>, <span class="pill">“multiple of” wording</span>, and <span class="pill">arithmetic precision</span>. Each prompt avoids the original homework wording.</p>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card">
+        <h2>AI Overview → Practice Targets</h2>
+        <ul>
+          <li><b>Strong:</b> Q1 basics; Q4a solid; Q4b mostly good.</li>
+          <li><b>Needs attention:</b> Q2a2/b1 <i>table fills</i>; Q2 a3/b2 <i>“multiple of” phrasing</i>; Q3b/c and Q4c <i>posterior tables</i>; Q3d <i>coded steps</i>.</li>
+          <li><b>Common slips:</b> missing cells, wrong posterior denominator, vague explanations, decimal/rounding errors.</li>
+        </ul>
+        <p class="small">Use the generator to drill the exact patterns that caused mistakes. Then compare with your HW notes.</p>
+      </div>
+
+      <div class="card">
+        <h2>1) Choose a practice type</h2>
+        <p class="small">Pick a topic and click <b>Randomize</b> for fresh numbers. Copy or download the starter R code.</p>
+        <label class="small" for="scenario">Topic</label><br>
+        <select id="scenario"><option value="2×2 Table — P(injured | steal)">2×2 Table — P(injured | steal)</option><option value="Screening — P(injured | red)">Screening — P(injured | red)</option><option value="Posterior table — failed search on C">Posterior table — failed search on C</option><option value="Posterior table — two failed C searches">Posterior table — two failed C searches</option><option value="Partition &amp; posterior — high spend">Partition &amp; posterior — high spend</option><option value="Bayes — two bags, colored marbles">Bayes — two bags, colored marbles</option><option value="Phrase the change — prior → posterior">Phrase the change — prior → posterior</option></select>
+        <div class="toolbar">
+          <button id="randomize" class="accent">🎲 Randomize</button>
+          <button id="copyProblem" class="muted">📋 Copy problem</button>
+          <button id="selectProblem" class="muted">🔍 Select problem</button>
+        </div>
+        <h2>Generated problem</h2>
+        <div id="problem" class="problem" tabindex="0" aria-label="Generated problem text">Consider 2000 runners. Prior P(injured) = 0.18, P(healthy) = 0.82.
+P(steal|injured) = 0.06, P(steal|healthy) = 0.22.
+(a) Fill a complete 2×2 table (rows: Injured/Healthy; cols: Steal/Not).
+(b) Compute P(injured|steal). Quote to 4 decimals.
+(c) State whether the posterior is a multiple of the prior &gt; 1 or &lt; 1, and give that multiple (3 d.p.).</div>
+        <div id="problemStatus" class="status"></div>
+      </div>
+
+      <div class="card">
+        <h2>2) Starter R code</h2>
+        <p class="small">Clear steps + printed outputs. Adjust as needed. (These are <i>not</i> the original questions.)</p>
+        <div id="code" class="code" tabindex="0" aria-label="Starter R code"># 2×2 table → P(injured | steal)
+N &lt;- 2000; pInj &lt;- 0.18; pStealInj &lt;- 0.06; pStealOk &lt;- 0.22
+inj &lt;- round(pInj*N); ok &lt;- N-inj
+steal_inj &lt;- round(pStealInj*inj); steal_ok &lt;- round(pStealOk*ok)
+not_inj &lt;- inj - steal_inj; not_ok &lt;- ok - steal_ok
+TAB &lt;- matrix(c(steal_inj, not_inj, steal_ok, not_ok), nrow=2, byrow=TRUE,
+              dimnames=list(c('Injured','Healthy'), c('Steal','Not')))
+TAB;
+post &lt;- steal_inj / (steal_inj + steal_ok)
+prior &lt;- pInj
+c(prior=prior, posterior=post, multiple=post/prior)</div>
+        <div class="toolbar">
+          <button id="copyCode" class="accent">📋 Copy R code</button>
+          <button id="selectCode" class="muted">🔍 Select code</button>
+          <button id="downloadCode" class="muted">⬇️ Download .R</button>
+        </div>
+        <div id="codeStatus" class="status"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Generate a mixed set (5 problems)</h2>
+      <p class="small">Creates five randomized prompts (attempt all cells when a table is required).</p>
+      <div class="toolbar">
+        <button id="makeSet" class="accent">🧩 Make set</button>
+        <button id="copySet" class="muted">📋 Copy set</button>
+      </div>
+      <div id="setOut" class="problem" style="min-height:80px"></div>
+      <div id="setStatus" class="status"></div>
+    </div>
+  </div>
+
+<script>
+// ---------- Utilities ----------
+function rngInt(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function round(x,k){const p=10**k; return Math.round(x*p)/p}
+
+// ---------- Practice generators ----------
+// Each returns {text, code}
+const scenarios = {
+  // Q2-style table fill: Injured vs Healthy x Steal vs Not
+  "2×2 Table — P(injured | steal)": () => {
+    const pInj = pick([0.10,0.12,0.15,0.18]);
+    const pHealthy = 1 - pInj;
+    const pStealInj = pick([0.04,0.05,0.06]);
+    const pStealHealthy = pick([0.18,0.20,0.22]);
+    const N = 2000;
+    const injN = Math.round(pInj*N), okN = N - injN;
+    const stealInj = Math.round(pStealInj*injN);
+    const stealOk = Math.round(pStealHealthy*okN);
+    const text = `Consider ${N} runners. Prior P(injured) = ${round(pInj,2)}, P(healthy) = ${round(pHealthy,2)}.\nP(steal|injured) = ${round(pStealInj,2)}, P(steal|healthy) = ${round(pStealHealthy,2)}.\n(a) Fill a complete 2×2 table (rows: Injured/Healthy; cols: Steal/Not).\n(b) Compute P(injured|steal). Quote to 4 decimals.\n(c) State whether the posterior is a multiple of the prior > 1 or < 1, and give that multiple (3 d.p.).`;
+    const code = `# 2×2 table → P(injured | steal)\nN <- ${N}; pInj <- ${pInj}; pStealInj <- ${pStealInj}; pStealOk <- ${pStealHealthy}\ninj <- round(pInj*N); ok <- N-inj\nsteal_inj <- round(pStealInj*inj); steal_ok <- round(pStealOk*ok)\nnot_inj <- inj - steal_inj; not_ok <- ok - steal_ok\nTAB <- matrix(c(steal_inj, not_inj, steal_ok, not_ok), nrow=2, byrow=TRUE,\n              dimnames=list(c('Injured','Healthy'), c('Steal','Not')))\nTAB;\npost <- steal_inj / (steal_inj + steal_ok)\nprior <- pInj\nc(prior=prior, posterior=post, multiple=post/prior)`;
+    return {text, code};
+  },
+
+  // Device test (sensitivity/specificity): P(injured | red)
+  "Screening — P(injured | red)": () => {
+    const base = pick([0.06,0.08,0.10]);
+    const sens = pick([0.84,0.88,0.9]); // P(red|inj)
+    const fpr = pick([0.12,0.18,0.22]); // P(red|healthy)
+    const N = 5000;
+    const text = `A device turns red with sensitivity ${Math.round(sens*100)}% and false‑positive rate ${Math.round(fpr*100)}%. Base rate of injury is ${Math.round(base*100)}%.\n(a) With ${N} players, fill the full table (rows: Injured/OK; cols: Red/Not).\n(b) Compute P(injured|red).\n(c) Compare posterior to prior as a multiple (3 d.p.).`;
+    const code = `# P(injured|red) via table\nN <- ${N}; base <- ${base}; sens <- ${sens}; fpr <- ${fpr}\ninj <- round(base*N); ok <- N-inj\nred_inj <- round(sens*inj); not_inj <- inj - red_inj\nred_ok <- round(fpr*ok); not_ok <- ok - red_ok\nTAB <- matrix(c(red_inj, not_inj, red_ok, not_ok), nrow=2, byrow=TRUE,\n dimnames=list(c('Injured','OK'), c('Red','Not')))\nTAB;\npost <- red_inj/(red_inj+red_ok); prior <- base; c(prior=prior, posterior=post, multiple=post/prior)`;
+    return {text, code};
+  },
+
+  // Lost hiker: posterior after one failed C search
+  "Posterior table — failed search on C": () => {
+    const pA = 0.15, pB = 0.25, pC = 0.60;
+    const failAonC = 1.0, failBonC = 1.0, failConC = 0.65; // mirrors pattern students struggled with
+    const N = 10000;
+    const text = `Three trails: P(A)=${pA}, P(B)=${pB}, P(C)=${pC}. P(fail search on C | on A)=1, | on B=1, | on C=${failConC}.\nA search on C <i>failed</i>.\n(a) Using ${N} hikers, fill the column \"search C fails\" (you may leave the other column blank).\n(b) Compute the posteriors P(A|fail C), P(B|fail C), P(C|fail C).`;
+    const code = `# Posterior after failed C search\nN <- ${N}; p <- c(A=${pA},B=${pB},C=${pC})\nfail <- c(A=${failAonC}, B=${failBonC}, C=${failConC})\nprior_counts <- round(N*p)\nfail_counts <- round(prior_counts*fail)\npost <- fail_counts/sum(fail_counts)\nlist(prior_counts=prior_counts, fail_counts=fail_counts, posterior=post)`;
+    return {text, code};
+  },
+
+  // Lost hiker: posterior after two failed C searches
+  "Posterior table — two failed C searches": () => {
+    const pA = 0.15, pB = 0.25, pC = 0.60; const failC = 0.65;
+    const N = 10000;
+    const text = `Same setup as above. Two searches on C failed.\n(a) Update only the C row using ${failC}².\n(b) Compute P(A|2×fail C), P(B|2×fail C), P(C|2×fail C).`;
+    const code = `# Posterior after two failed C searches\nN <- ${N}; prior_counts <- round(N*c(A=${pA},B=${pB},C=${pC}))\nfail <- c(A=1, B=1, C=${failC}^2)\nfail_counts <- round(prior_counts*fail)\npost <- fail_counts/sum(fail_counts)\nlist(fail_counts=fail_counts, posterior=post)`;
+    return {text, code};
+  },
+
+  // Retail spend partition + posterior
+  "Partition & posterior — high spend": () => {
+    const pOne=0.75, pCas=0.22, pDie=0.03;
+    const hiOne=0.13, hiCas=0.21, hiDie=0.29;
+    const N=10000;
+    const text = `Customer types: one‑time ${pOne*100}%, casual ${pCas*100}%, die‑hard ${pDie*100}%. P(>$51 | type) = [${(hiOne*100)}%, ${(hiCas*100)}%, ${(hiDie*100)}%].\n(a) Show P(>$51) by partition.\n(b) Using ${N} customers, fill the 3×3 table (rows types, cols spend bands) but you only need the $51+ column.\n(c) Compute P(die‑hard | $51+). Give the multiple vs prior (3 d.p.).`;
+    const code = `# Partition then posterior for high spend\nprior <- c(one=${pOne}, casual=${pCas}, die=${pDie})\nhi <- c(one=${hiOne}, casual=${hiCas}, die=${hiDie})\nP_hi <- sum(prior*hi)\npost_die <- (prior['die']*hi['die'])/P_hi\nc(P_hi=P_hi, prior_die=prior['die'], posterior_die=post_die, multiple=post_die/prior['die'])\n# Table counts (optional)\nN <- ${N}; counts <- round(N*prior*hi); counts`;
+    return {text, code};
+  },
+
+  // Bags Bayes: posterior given sequence
+  "Bayes — two bags, colored marbles": () => {
+    const ra = rngInt(300,800), ba = rngInt(300,800); // bag A reds/blues
+    const rb = rngInt(300,800), bb = rngInt(300,800); // bag B
+    const draws = rngInt(6, nine=9); // between 6 and 9 draws
+    const reds = rngInt(1, Math.max(1, Math.floor(draws/2))); // some reds
+    const blues = draws - reds;
+    const pA = 0.5, pB = 0.5;
+    const text = `Bag A has ${ra} red and ${ba} blue; Bag B has ${rb} red and ${bb} blue. One bag chosen at random. ${draws} draws with replacement produced a sequence containing ${reds} red(s) and ${blues} blue(s) (order irrelevant).\n(a) Compute posterior P(Bag B | data).\n(b) Quote how many × more likely B is than A (likelihood ratio).`;
+    const code = `# Two‑bag posterior given counts (replacement)\nra<-${ra}; ba<-${ba}; rb<-${rb}; bb<-${bb}; R<-${reds}; B<-${blues}\npA<-${pA}; pB<-${pB}\nPA <- (ra/(ra+ba))^R * (ba/(ra+ba))^B\nPB <- (rb/(rb+bb))^R * (bb/(rb+bb))^B\npostB <- (pB*PB)/(pA*PA + pB*PB)\nLR <- PB/PA\nlist(posterior_B=postB, likelihood_ratio_B_over_A=LR)`;
+    return {text, code};
+  },
+
+  // Multiple-of phrasing drill
+  "Phrase the change — prior → posterior": () => {
+    const prior = pick([0.03,0.06,0.08,0.15]);
+    const mult = pick([0.5,0.7,1.6,1.9,3.5]); // could increase or decrease
+    const post = round(prior*mult, 4);
+    const text = `A prior is ${Math.round(prior*1000)/10}% and the posterior is ${Math.round(post*1000)/10}%.\nFill the sentence: \n“Initially, the probability is _____. Knowing ____ changes this probability by a multiple of _____ to _____.”\n(Make the multiple > 1 by dividing the larger by the smaller, and use 3 d.p.)`;
+    const code = `# Compute the multiple and fill\nprior <- ${prior}; post <- ${post}\nmultiple <- if (post>=prior) post/prior else prior/post\nlist(prior=prior, posterior=post, multiple=round(multiple,3))`;
+    return {text, code};
+  }
+};
+
+// ---------- UI wiring ----------
+const scenarioList = Object.keys(scenarios);
+const scenarioSelect = document.getElementById('scenario');
+scenarioList.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;scenarioSelect.appendChild(o)});
+
+function setContent(id, text){ const el = document.getElementById(id); el.textContent = text; }
+
+function render(){
+  const gen = scenarios[scenarioSelect.value]();
+  setContent('problem', gen.text);
+  setContent('code', gen.code);
+}
+
+scenarioSelect.addEventListener('change', render);
+document.getElementById('randomize').addEventListener('click', render);
+
+// ---------- Clipboard fallbacks ----------
+function selectElementText(el){
+  const range = document.createRange(); range.selectNodeContents(el);
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range); el.focus();
+}
+function status(el, msg, ok){ el.textContent = msg; el.className = 'status ' + (ok ? 'ok' : 'fail'); }
+async function copyTextFromElement(el, statusEl){
+  const text = el.textContent || '';
+  try{
+    if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); status(statusEl,'Copied ✔',true); return; }
+    throw new Error('no clipboard');
+  }catch(e){
+    try{ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; ta.setAttribute('readonly',''); document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); document.body.removeChild(ta); if(ok){status(statusEl,'Copied (fallback) ✔',true); return;} throw new Error('execCommand failed'); }
+    catch(e2){ selectElementText(el); status(statusEl,'Clipboard blocked. Text selected—press Ctrl/⌘+C.',false); }
+  }
+}
+
+const problemEl = document.getElementById('problem');
+const codeEl = document.getElementById('code');
+const problemStatus = document.getElementById('problemStatus');
+const codeStatus = document.getElementById('codeStatus');
+
+document.getElementById('copyProblem').addEventListener('click',()=>copyTextFromElement(problemEl, problemStatus));
+document.getElementById('copyCode').addEventListener('click',()=>copyTextFromElement(codeEl, codeStatus));
+document.getElementById('selectProblem').addEventListener('click',()=>{selectElementText(problemEl);status(problemStatus,'Text selected—press Ctrl/⌘+C.',false)});
+
+document.getElementById('downloadCode').addEventListener('click',()=>{
+  const blob = new Blob([codeEl.textContent||''], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='unit3_targeted_practice.R'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(url); a.remove();},0);
+});
+
+// ---------- Mixed set ----------
+function makeOne(){ return scenarios[pick(scenarioList)](); }
+
+document.getElementById('makeSet').addEventListener('click',()=>{
+  const items = [];
+  // Prefer diverse topics: take the first 5 scenario names
+  for(const name of scenarioList){ items.push(scenarios[name]()); if(items.length>=5) break; }
+  const out = items.map((it,i)=>`Problem ${i+1}:\n${it.text}`).join('\n\n');
+  document.getElementById('setOut').textContent = out;
+});
+
+document.getElementById('copySet').addEventListener('click',()=>{
+  const el = document.getElementById('setOut');
+  const st = document.getElementById('setStatus');
+  copyTextFromElement(el, st);
+});
+
+// initial render
+scenarioSelect.value = scenarioList[0];
+render();
+</script>
+
+
+</body></html>
